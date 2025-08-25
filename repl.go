@@ -53,7 +53,7 @@ func getCommands() map[string]cliCommand {
 func startRepl() {
 	cmd := getCommands()
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Println("Welcome to Pokedex!")
+	fmt.Println("Welcome to the Pokedex!")
 	for {
 		scanner.Scan()
 		input := scanner.Text()

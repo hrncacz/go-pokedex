@@ -19,7 +19,7 @@ func (c Client) ListLocations(pageURL *string) (LocationArea, error) {
 		return LocationArea{}, err
 	}
 	defer res.Body.Close()
-	var locations LocationArea
+	locations := LocationArea{}
 	decoder := json.NewDecoder(res.Body)
 	if err = decoder.Decode(&locations); err != nil {
 		return LocationArea{}, err

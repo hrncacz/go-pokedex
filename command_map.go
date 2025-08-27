@@ -7,7 +7,6 @@ func commandMap(cfg *config) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Count: %d", locations.Count)
 	for _, r := range locations.Results {
 		fmt.Println(r.Name)
 	}

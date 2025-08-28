@@ -3,9 +3,10 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"go-pokedex/internal/pokeapi"
 	"os"
 	"strings"
+
+	"github.com/hrncacz/go-pokedex/internal/pokeapi"
 )
 
 type config struct {

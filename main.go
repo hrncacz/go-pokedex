@@ -1,8 +1,9 @@
 package main
 
 import (
-	"go-pokedex/internal/pokeapi"
 	"time"
+
+	"github.com/hrncacz/go-pokedex/internal/pokeapi"
 )
 
 func main() {

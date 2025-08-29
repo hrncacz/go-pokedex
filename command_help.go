@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-func commandHelp(c *config) error {
+func commandHelp(c *config, arg1 string) error {
 	cmd := getCommands()
 	helpString := "Usage:\n"
 	for _, v := range cmd {

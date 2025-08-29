@@ -18,7 +18,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, string) error
 }
 
 func cleanInput(text string) []string {
@@ -49,6 +49,11 @@ func getCommands() map[string]cliCommand {
 			description: "Lists previous 20 location areas",
 			callback:    commandMapB,
 		},
+		"explore": {
+			name:        "explore",
+			description: "Lists all pokemons found in this area",
+			callback:    commandExplore,
+		},
 	}
 }
 
@@ -64,9 +69,16 @@ func startRepl(cfg *config) {
 		commandName := words[0]
 		command, exist := cmd[commandName]
 		if exist {
-			err := command.callback(cfg)
-			if err != nil {
-				fmt.Println(err)
+			if len(words) > 1 {
+				err := command.callback(cfg, words[1])
+				if err != nil {
+					fmt.Println(err)
+				}
+			} else {
+				err := command.callback(cfg, "")
+				if err != nil {
+					fmt.Println(err)
+				}
 			}
 		} else {
 			fmt.Println("Unknown command")

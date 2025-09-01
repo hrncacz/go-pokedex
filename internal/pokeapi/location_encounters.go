@@ -2,6 +2,7 @@ package pokeapi
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -26,6 +27,9 @@ func (c Client) ListLocationEncounters(area string) (LocationEncounters, error) 
 		return LocationEncounters{}, err
 	}
 	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return LocationEncounters{}, errors.New(res.Status)
+	}
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
 		return LocationEncounters{}, err
